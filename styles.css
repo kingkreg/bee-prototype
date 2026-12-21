@@ -447,3 +447,87 @@ svg{
 .bottom-nav{
   overflow:hidden;
 }
+
+
+/* All accounts screen */
+#allAccounts{
+  padding-bottom:calc(96px + env(safe-area-inset-bottom));
+}
+.all-accounts-screen{
+  background:#f4f4f4;
+}
+.all-accounts-header{
+  height:88px;
+  display:grid;
+  grid-template-columns:44px 1fr 44px;
+  align-items:center;
+  padding:0 24px;
+  background:#fff;
+}
+.all-accounts-header .back-btn{
+  grid-column:1;
+}
+.all-accounts-header h2{
+  grid-column:2;
+  margin:0;
+  text-align:center;
+  font-size:20px;
+  font-weight:750;
+}
+.all-accounts-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:22px 24px 14px;
+}
+.all-accounts-heading strong{
+  font-size:20px;
+}
+.all-accounts-list{
+  padding:0 23px 18px;
+}
+.all-accounts-list .account-card{
+  position:relative;
+  min-height:110px;
+  padding-right:48px;
+}
+.account-card-actions{
+  position:absolute;
+  right:14px;
+  top:14px;
+  bottom:14px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  align-items:center;
+}
+.account-card-actions .account-chevron{
+  font-size:32px;
+  line-height:1;
+  padding:0;
+}
+.account-card-actions .dots{
+  color:var(--barclays-blue);
+  font-size:18px;
+  line-height:1;
+  letter-spacing:1px;
+}
+.platinum-card{
+  width:48px;
+  height:70px;
+  border-radius:5px;
+  margin-right:13px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#d6d6d6,#f2f2f2 55%,#bdbdbd);
+  color:#555;
+  font-size:18px;
+}
+.platinum-card small{
+  margin-top:auto;
+  margin-bottom:6px;
+  font-size:9px;
+  font-weight:800;
+}
