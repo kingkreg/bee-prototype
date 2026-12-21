@@ -531,3 +531,20 @@ svg{
   font-size:9px;
   font-weight:800;
 }
+
+/* Exact splash/app icon from supplied reference */
+.brand-block{
+  min-height:100vh;
+  transform:none;
+  background:#fff;
+}
+.splash-logo{
+  display:block;
+  width:180px;
+  height:180px;
+  object-fit:cover;
+  border-radius:38px;
+}
+.brand-eagle,.brand-word{
+  display:none !important;
+}
