@@ -1,9 +1,9 @@
-const CACHE = "bee-prototype-v5";
+const CACHE = "bee-prototype-v6";
 const CORE_ASSETS = [
   "./styles.css",
   "./app.js",
   "./manifest.webmanifest",
-  "./assets/app-icon.png",
+  "./assets/demo-eagle.png",
   "./assets/splash-logo.jpg"
 ];
 
