@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Banking App Prototype</title>
+  <meta name="theme-color" content="#f3f3f3" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Banking Prototype" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="prototype-banner">PROTOTYPE — DEMO DATA ONLY</div>
+
+  <main id="app" class="app-shell">
+    <section id="splash" class="screen screen-active splash-screen" aria-label="Splash screen">
+      <div class="statusbar"><span>05:55</span><span class="status-icons">▮▮▮ ◉ ▰</span></div>
+      <div class="brand-block">
+        <div class="brand-eagle" aria-hidden="true">🦅</div>
+        <div class="brand-word">BARCLAYS</div>
+      </div>
+    </section>
+
+    <section id="home" class="screen" aria-label="Accounts">
+      <div class="statusbar"><span>05:55</span><span class="status-icons">▮▮▮ ◉ ▰</span></div>
+      <header class="topbar">
+        <div><h1>Home</h1><p class="user-name">Craig Gallacher</p></div>
+        <div class="top-actions">
+          <button class="icon-btn" aria-label="Notifications">🔔<span class="dot"></span></button>
+          <button class="icon-btn" aria-label="Profile">👤</button>
+        </div>
+      </header>
+
+      <div class="searchbar">⌕&nbsp;&nbsp; Search or ask a question</div>
+
+      <div class="section-heading">
+        <h2>Your accounts</h2><button class="link-btn">Reorder</button>
+      </div>
+
+      <div class="accounts-list">
+        <button class="account-card primary" data-account="current">
+          <div class="card-thumb blue-card"><span>🦅</span><small>VISA</small></div>
+          <div class="account-copy"><strong>Best Account Ever</strong><span class="amount">-£767.95</span><small>20-13-34&nbsp;&nbsp;30553425</small></div>
+          <div class="account-chevron">›</div>
+        </button>
+
+        <button class="account-card" data-account="shavings">
+          <div class="card-thumb icon-card">🦅</div>
+          <div class="account-copy"><strong>Shavings</strong><span class="amount">£0.04</span><small>20-13-34&nbsp;&nbsp;83089657</small></div>
+          <div class="account-chevron">›</div>
+        </button>
+
+        <button class="account-card" data-account="old">
+          <div class="card-thumb icon-card">🦅</div>
+          <div class="account-copy"><strong>Hol Bols Old Savings</strong><span class="amount">£184.25</span><small>20-17-19&nbsp;&nbsp;83932257</small></div>
+          <div class="account-chevron">›</div>
+        </button>
+
+        <button class="simple-card">View all accounts <span>›</span></button>
+      </div>
+
+      <div class="promo-card">
+        <div>
+          <h3>Lock in a fixed interest rate</h3>
+          <p>Keep some access to your money with a Flexible Bond.<br>T&amp;Cs apply.</p>
+          <a href="#" onclick="return false">Explore bonds</a>
+        </div>
+        <div class="promo-art">🧰</div>
+      </div>
+
+      <h2 class="spotlight-title">Your spotlight</h2>
+
+      <nav class="bottom-nav">
+        <button class="active">⌂<span>Home</span></button>
+        <button>▦<span>Products</span></button>
+        <button>➜<span>Payments</span></button>
+        <button>?</button>
+      </nav>
+    </section>
+
+    <section id="account" class="screen" aria-label="Account details">
+      <div class="statusbar"><span>05:55</span><span class="status-icons">▮▮▮ ◉ ▰</span></div>
+      <header class="account-header">
+        <button id="backButton" class="back-btn" aria-label="Back">←</button>
+        <div><h2 id="accountTitle">Best Account Ever</h2><p id="accountNumber">20-13-34&nbsp;&nbsp;30553425</p></div>
+      </header>
+
+      <div class="balance-panel">
+        <div class="balance-copy">
+          <div class="balance-label">Overdrawn <span class="info-icon">i</span></div>
+          <div id="accountBalance" class="big-balance">- £767.95</div>
+          <div class="overdraft">Overdraft remaining: £432.05</div>
+          <div class="pill-actions"><button disabled>➜&nbsp; Pay</button><button disabled>▭&nbsp; Card</button></div>
+        </div>
+        <div class="large-card blue-card"><span>🦅</span><small>VISA</small></div>
+      </div>
+
+      <div class="promo-card detail-promo">
+        <div><h3>Lock in a fixed interest rate</h3><p>Keep some access to your money with a Flexible Bond. T&amp;Cs apply.</p><a href="#" onclick="return false">Explore bonds</a></div>
+        <div class="promo-art">🧰</div>
+      </div>
+
+      <div class="section-heading activity-heading"><h2>Recent activity</h2><button class="link-btn">⌕ Search</button></div>
+      <div id="transactions" class="transactions"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js"));
+    }
+  </script>
+</body>
+</html>
