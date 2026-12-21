@@ -228,6 +228,23 @@ const accounts={
 };
 
 let activeAccountId="current";
+let loadingTimer;
+function loadScreen(name,delay,render){
+  clearTimeout(loadingTimer);
+  const current=document.querySelector(".screen-active");
+  if(!current)return;
+  const overlay=document.createElement("div");
+  overlay.className="prototype-loading";
+  overlay.setAttribute("role","status");
+  overlay.setAttribute("aria-label","Loading");
+  overlay.innerHTML=Array.from({length:4},()=>'<div class="prototype-skeleton"><i></i><span></span><b></b></div>').join("");
+  current.querySelector(".prototype-loading")?.remove();
+  current.appendChild(overlay);
+  loadingTimer=setTimeout(()=>{overlay.remove();render();},delay);
+}
+const loadingStyle=document.createElement("style");
+loadingStyle.textContent=`.prototype-loading{position:fixed;inset:0;z-index:100;background:#f4f4f4;max-width:430px;margin:auto;padding:calc(90px + env(safe-area-inset-top)) 20px 20px;pointer-events:auto}.prototype-skeleton{height:72px;background:white;border-radius:12px;margin-bottom:10px;display:flex;align-items:center;gap:12px;padding:14px}.prototype-skeleton i,.prototype-skeleton span,.prototype-skeleton b{display:block;background:#e4e7ea;border-radius:6px;height:14px}.prototype-skeleton i{width:36px;height:36px}.prototype-skeleton span{width:45%}.prototype-skeleton b{width:20%;margin-left:auto}`;
+document.head.appendChild(loadingStyle);
 
 function show(name){
   Object.values(screens).forEach(s=>s.classList.remove("screen-active"));
@@ -297,13 +314,12 @@ function renderAllTransactions(){
   });
 }
 
-document.querySelectorAll("[data-account]").forEach(btn=>btn.addEventListener("click",()=>openAccount(btn.dataset.account)));
+document.querySelectorAll("[data-account]").forEach(btn=>btn.addEventListener("click",()=>loadScreen("account",400,()=>openAccount(btn.dataset.account))));
 document.getElementById("backButton").addEventListener("click",()=>show("home"));
-document.getElementById("viewAllAccounts").addEventListener("click",()=>show("allAccounts"));
+document.getElementById("viewAllAccounts").addEventListener("click",()=>loadScreen("allAccounts",350,()=>show("allAccounts")));
 document.getElementById("allAccountsBack").addEventListener("click",()=>show("home"));
 document.getElementById("viewAllTransactions").addEventListener("click",()=>{
-  renderAllTransactions();
-  show("allTransactions");
+  loadScreen("allTransactions",500,()=>{renderAllTransactions();show("allTransactions");});
 });
 document.getElementById("allTransactionsBack").addEventListener("click",()=>show("account"));
 setTimeout(()=>show("home"),1400);
