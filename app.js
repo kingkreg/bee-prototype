@@ -1,7 +1,200 @@
-const screens={splash:document.getElementById("splash"),home:document.getElementById("home"),account:document.getElementById("account")};
-const accounts={current:{title:"Best Account Ever",number:"20-13-34  30553425",balance:"- £767.95",transactions:[["🟦","FLINT HOUSE POLICE","Today","- £10.00",""],["▭","Unibet","Yesterday","- £1,000.00","Pending"],["🛍","SUMUP *LITTLE ACORN F","Saturday, 19 Dec","- £5.00",""],["🚌","UBR* PENDING.UBER.COM","Saturday, 19 Dec","- £8.35",""],["AS","Asda","Saturday, 19 Dec","- £4.00",""]]},shavings:{title:"Shavings",number:"20-13-34  83089657",balance:"£0.04",transactions:[["↔","Interest","Friday, 18 Dec","+ £0.01",""],["●","Transfer in","Thursday, 17 Dec","+ £0.03",""]]},old:{title:"Hol Bols Old Savings",number:"20-17-19  83932257",balance:"£184.25",transactions:[["↔","Transfer in","Monday, 14 Dec","+ £100.00",""],["●","Interest","Monday, 30 Nov","+ £0.25",""],["↔","Transfer in","Sunday, 1 Nov","+ £84.00",""]]}};
-function show(name){Object.values(screens).forEach(s=>s.classList.remove("screen-active"));screens[name].classList.add("screen-active");window.scrollTo(0,0)}
-function openAccount(id){const a=accounts[id];document.getElementById("accountTitle").textContent=a.title;document.getElementById("accountNumber").textContent=a.number;document.getElementById("accountBalance").textContent=a.balance;const holder=document.getElementById("transactions");holder.innerHTML="";a.transactions.forEach(([icon,name,date,amount,pending])=>{const row=document.createElement("div");row.className="txn";row.innerHTML=`<div class="txn-icon">${icon}</div><div class="txn-main"><strong>${name}</strong><span>${date}</span></div><div class="txn-amount">${amount}${pending?`<small>${pending}</small>`:""}</div>`;holder.appendChild(row)});show("account")}
+const screens={
+  splash:document.getElementById("splash"),
+  home:document.getElementById("home"),
+  account:document.getElementById("account"),
+  allTransactions:document.getElementById("allTransactions")
+};
+
+const currentPreviewTransactions=[
+  ["grid","FLINT HOUSE POLICE","Today","- £10.00",""],
+  ["card","Unibet","Yesterday","- £1,000.00","Pending"],
+  ["shop","SUMUP *LITTLE ACORN F","Saturday, 19 Dec","- £5.00",""],
+  ["bus","UBR* PENDING.UBER.COM","Saturday, 19 Dec","- £8.35",""],
+  ["asda","Asda","Saturday, 19 Dec","- £4.00",""],
+  ["drink","HUDSON'S ALE HOUSE","Friday, 18 Dec","- £20.35",""],
+  ["basket","WAITROSE STORES","Friday, 18 Dec","- £16.20",""]
+];
+
+const currentTransactionHistory=[
+  {date:"Friday, 18 Dec",total:"- £135.14",items:[
+    ["drink","HUDSON'S ALE HOUSE","- £20.35"],
+    ["basket","WAITROSE STORES","- £16.20"],
+    ["apple","Apple","- £89.99"],
+    ["greggs","GREGGS","- £4.25"],
+    ["tesco","Tesco","- £1.35"],
+    ["tfl","TFL TRAVEL CHARGE","- £3.00"]
+  ]},
+  {date:"Wednesday, 16 Dec",total:"- £29.89",items:[
+    ["train","The Trainline","- £20.69"],
+    ["mcd","McDonald's","- £9.20"]
+  ]},
+  {date:"Tuesday, 15 Dec",total:"- £1.80",items:[
+    ["drink","ADDENBROOKE'S HOSPITAL","- £1.80"]
+  ]},
+  {date:"Monday, 14 Dec",total:"- £1.80",items:[
+    ["shop","SUMUP *TUCK SHOP - CA","- £1.80"]
+  ]},
+  {date:"Saturday, 12 Dec",total:"- £2.35",items:[
+    ["sains","Sainsbury's","- £2.35"]
+  ]},
+  {date:"Friday, 11 Dec",total:"- £4.25",items:[
+    ["tesco","Tesco","- £1.75"],
+    ["shop","FLYINGTIGERCAMBRIDGE","- £2.50"]
+  ]},
+  {date:"Thursday, 10 Dec",total:"- £19.99",items:[
+    ["shop","APPLE.COM/BILL","- £19.99"]
+  ]},
+  {date:"Tuesday, 8 Dec",total:"- £16.94",items:[
+    ["bus","UBR* PENDING.UBER.COM","- £16.94"]
+  ]},
+  {date:"Monday, 7 Dec",total:"- £12.90",items:[
+    ["drink","PINT SHOP","- £8.20"],
+    ["council","Peterborough City Council","- £4.70"]
+  ]},
+  {date:"Sunday, 6 Dec",total:"- £1.30",items:[
+    ["shop","NYX*CAMBRIDGESHIRECONS","- £0.65"],
+    ["shop","NYX*CAMBRIDGESHIRECONS","- £0.65"]
+  ]},
+  {date:"Saturday, 5 Dec",total:"- £1.99",items:[
+    ["shop","APPLE.COM/BILL","- £1.99"]
+  ]},
+  {date:"Friday, 4 Dec",total:"- £16.22",items:[
+    ["bank","Barclays fees & charges","- £16.22"]
+  ]},
+  {date:"Wednesday, 2 Dec",total:"- £3.86",items:[
+    ["mcd","McDonald's","- £3.86"]
+  ]},
+  {date:"Tuesday, 1 Dec",total:"- £21.90",items:[
+    ["heart","PHARMACY2U","- £9.90"],
+    ["shop","GOOGLE*WORKSPACE IDEAL","- £7.00"],
+    ["heart","PINKRIBBON LOTTERY","- £5.00"]
+  ]},
+  {date:"Monday, 30 Nov",total:"- £100.00",items:[
+    ["grid","HUGH GALLACHER","- £100.00"]
+  ]},
+  {date:"Sunday, 29 Nov",total:"- £3.80",items:[
+    ["shop","CAMBRIDGE VENDING SOLU","- £1.60"],
+    ["shop","CAMBRIDGE VENDING SOLU","- £2.20"]
+  ]},
+  {date:"Saturday, 28 Nov",total:"- £2.49",items:[
+    ["kfc","KFC","- £2.49"]
+  ]},
+  {date:"Friday, 27 Nov",total:"- £28.40",items:[
+    ["initials","MISS PD CLARKE","- £2,000.00","MC"],
+    ["initials","Joseph Howell","+ £40.00","JH"],
+    ["initials","CAMBRIDGESHIRE PCC","+ £1,931.60","CP"]
+  ]},
+  {date:"Thursday, 26 Nov",total:"+ £404.64",items:[
+    ["initials","Cambridge Kung Fu","+ £416.60","CF"],
+    ["sains","Sainsbury's","- £2.50"],
+    ["shop","NAME-CHEAP.COM* OTXMFK","- £9.46"]
+  ]},
+  {date:"Wednesday, 25 Nov",total:"- £23.84",items:[
+    ["amazon","Amazon","- £21.99"],
+    ["bp","SF Connect","- £1.85"]
+  ]},
+  {date:"Tuesday, 24 Nov",total:"- £19.99",items:[
+    ["shop","APPLE.COM/BILL","- £19.99"]
+  ]}
+];
+
+const accounts={
+  current:{
+    title:"Best Account Ever",
+    number:"20-13-34  30553425",
+    balance:"- £767.95",
+    transactions:currentPreviewTransactions
+  },
+  shavings:{
+    title:"Shavings",
+    number:"20-13-34  83089657",
+    balance:"£0.04",
+    transactions:[
+      ["transfer","Interest","Friday, 18 Dec","+ £0.01",""],
+      ["transfer","Transfer in","Thursday, 17 Dec","+ £0.03",""]
+    ]
+  },
+  old:{
+    title:"Hol Bols Old Savings",
+    number:"20-17-19  83932257",
+    balance:"£184.25",
+    transactions:[
+      ["transfer","Transfer in","Monday, 14 Dec","+ £100.00",""],
+      ["transfer","Interest","Monday, 30 Nov","+ £0.25",""],
+      ["transfer","Transfer in","Sunday, 1 Nov","+ £84.00",""]
+    ]
+  }
+};
+
+let activeAccountId="current";
+
+function show(name){
+  Object.values(screens).forEach(s=>s.classList.remove("screen-active"));
+  screens[name].classList.add("screen-active");
+  window.scrollTo(0,0);
+}
+
+function iconMarkup(kind,label=""){
+  const safeLabel=label.replace(/[^A-Za-z0-9]/g,"").slice(0,2).toUpperCase();
+  const map={
+    grid:"••••", card:"▭", shop:"♙", bus:"▣", asda:"ASDA", drink:"▱",
+    basket:"▤", apple:"●", greggs:"G", tesco:"TESCO", tfl:"○", train:"♡",
+    mcd:"M", sains:"S", council:"PC", bank:"B", heart:"♡", kfc:"KFC",
+    amazon:"a", bp:"bp", transfer:"↔"
+  };
+  return `<span class="merchant-mark merchant-${kind}">${map[kind]||safeLabel||"•"}</span>`;
+}
+
+function openAccount(id){
+  activeAccountId=id;
+  const a=accounts[id];
+  document.getElementById("accountTitle").textContent=a.title;
+  document.getElementById("accountNumber").textContent=a.number;
+  document.getElementById("accountBalance").textContent=a.balance;
+  const holder=document.getElementById("transactions");
+  holder.innerHTML="";
+  a.transactions.forEach(([kind,name,date,amount,pending])=>{
+    const row=document.createElement("div");
+    row.className="txn";
+    row.innerHTML=`<div class="txn-icon">${iconMarkup(kind,name)}</div>
+      <div class="txn-main"><strong>${name}</strong><span>${date}</span></div>
+      <div class="txn-amount ${amount.trim().startsWith("+")?"credit":""}">${amount}${pending?`<small>${pending}</small>`:""}</div>`;
+    holder.appendChild(row);
+  });
+  document.getElementById("viewAllTransactions").style.display=id==="current"?"flex":"none";
+  show("account");
+}
+
+function renderAllTransactions(){
+  const holder=document.getElementById("allTransactionsList");
+  holder.innerHTML="";
+  currentTransactionHistory.forEach(group=>{
+    const section=document.createElement("section");
+    section.className="transaction-day";
+    const header=document.createElement("div");
+    header.className="transaction-day-header";
+    header.innerHTML=`<span>${group.date}</span><span>Total: ${group.total}</span>`;
+    section.appendChild(header);
+
+    group.items.forEach(([kind,name,amount,customLabel])=>{
+      const row=document.createElement("div");
+      row.className="history-txn";
+      row.innerHTML=`<div class="history-icon">${kind==="initials"
+        ? `<span class="merchant-mark merchant-initials">${customLabel}</span>`
+        : iconMarkup(kind,name)}</div>
+        <div class="history-name">${name}</div>
+        <div class="history-amount ${amount.trim().startsWith("+")?"credit":""}">${amount}</div>`;
+      section.appendChild(row);
+    });
+    holder.appendChild(section);
+  });
+}
+
 document.querySelectorAll("[data-account]").forEach(btn=>btn.addEventListener("click",()=>openAccount(btn.dataset.account)));
 document.getElementById("backButton").addEventListener("click",()=>show("home"));
+document.getElementById("viewAllTransactions").addEventListener("click",()=>{
+  renderAllTransactions();
+  show("allTransactions");
+});
+document.getElementById("allTransactionsBack").addEventListener("click",()=>show("account"));
 setTimeout(()=>show("home"),1400);
