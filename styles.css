@@ -243,3 +243,131 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .search-link span{
   text-decoration:none;
 }
+
+
+/* Expanded transaction history */
+.view-all-transactions{
+  margin:0 23px 28px;
+  width:calc(100% - 46px);
+  min-height:60px;
+  border:0;
+  border-radius:0 0 14px 14px;
+  background:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 18px 0 16px;
+  font-weight:700;
+  font-size:17px;
+  color:#222;
+  border-top:1px solid var(--border);
+}
+.view-all-transactions svg{
+  width:22px;
+  height:22px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+#account .transactions{
+  margin-bottom:0;
+  border-radius:14px 14px 0 0;
+}
+.all-transactions-screen{
+  background:#f4f4f4;
+}
+.transactions-header{
+  position:sticky;
+  top:0;
+  z-index:30;
+  min-height:92px;
+  border-bottom:1px solid #eee;
+}
+.all-transactions-list{
+  padding-bottom:calc(28px + env(safe-area-inset-bottom));
+}
+.transaction-day{
+  background:#fff;
+}
+.transaction-day-header{
+  min-height:50px;
+  padding:0 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  background:#f2f2f2;
+  color:#5b5b5b;
+  font-size:16px;
+  line-height:1.15;
+}
+.history-txn{
+  min-height:64px;
+  padding:0 16px;
+  display:grid;
+  grid-template-columns:48px minmax(0,1fr) auto;
+  gap:10px;
+  align-items:center;
+  border-bottom:1px solid #f0f0f0;
+  background:#fff;
+}
+.history-icon,.txn-icon{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.history-name{
+  min-width:0;
+  font-size:17px;
+  line-height:1.15;
+  font-weight:700;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.history-amount{
+  font-size:16px;
+  font-weight:800;
+  text-align:right;
+  white-space:nowrap;
+}
+.credit{
+  color:#078b27 !important;
+}
+.merchant-mark{
+  width:34px;
+  height:34px;
+  border-radius:6px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#eee;
+  color:#222;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:-.4px;
+}
+.merchant-grid{background:#00545c;color:#c8ffff;font-size:14px;letter-spacing:1px}
+.merchant-card{background:#ddd;color:#666;font-size:21px}
+.merchant-shop{background:#7a0cff;color:#fff;font-size:20px}
+.merchant-bus{background:#3b8f31;color:#baff63}
+.merchant-asda{background:transparent;color:#61b700;font-size:10px}
+.merchant-drink{background:#b7ff4b;color:#063e62;font-size:19px}
+.merchant-basket{background:#ffbc00;color:#4b4b4b;font-size:18px}
+.merchant-apple{background:transparent;color:#000;font-size:24px}
+.merchant-greggs{background:#0067a1;color:#fff}
+.merchant-tesco{background:transparent;color:#d61f2c;font-size:8px}
+.merchant-tfl{background:transparent;color:#075cb8;font-size:22px}
+.merchant-train{background:#02b69c;color:#fff;font-size:21px}
+.merchant-mcd{background:transparent;color:#f7b700;font-size:22px}
+.merchant-sains{background:#ee6200;color:#fff;font-size:22px}
+.merchant-council{background:transparent;color:#37835a;font-size:10px}
+.merchant-bank{background:transparent;color:#00a9e0;font-size:20px}
+.merchant-heart{background:#c91d77;color:#fff;font-size:20px}
+.merchant-kfc{background:transparent;color:#a80000;font-size:9px}
+.merchant-amazon{background:transparent;color:#111;font-size:24px}
+.merchant-bp{background:transparent;color:#35a331;font-size:10px}
+.merchant-transfer{background:#0a238e;color:#cfffff}
+.merchant-initials{background:#071d87;color:#cfffff;font-size:14px}
