@@ -7,6 +7,7 @@ const screens={
 };
 
 const currentPreviewTransactions=[
+  ["card","Unibet","Today","+ £1,075.00",""],
   ["grid","FLINT HOUSE POLICE","Today","- £10.00",""],
   ["card","Unibet","Yesterday","- £1,000.00","Pending"],
   ["shop","SUMUP *LITTLE ACORN F","Saturday, 19 Dec","- £5.00",""],
@@ -17,6 +18,9 @@ const currentPreviewTransactions=[
 ];
 
 const currentTransactionHistory=[
+  {date:"Monday, 21 Dec",total:"+ £1,065.00",items:[["card","Unibet","+ £1,075.00"],["grid","FLINT HOUSE POLICE","- £10.00"]]},
+  {date:"Sunday, 20 Dec",total:"- £1,000.00",items:[["card","Unibet","- £1,000.00"]]},
+  {date:"Saturday, 19 Dec",total:"- £17.35",items:[["shop","SUMUP *LITTLE ACORN F","- £5.00"],["bus","UBR* PENDING.UBER.COM","- £8.35"],["asda","Asda","- £4.00"]]},
   {date:"Friday, 18 Dec",total:"- £135.14",items:[
     ["drink","HUDSON'S ALE HOUSE","- £20.35"],
     ["basket","WAITROSE STORES","- £16.20"],
@@ -169,7 +173,7 @@ const accounts={
   current:{
     title:"Best Account Ever",
     number:"20-13-34  30553425",
-    balance:"- £767.95",
+    balance:"£307.05",
     transactions:currentPreviewTransactions
   },
   shavings:{
@@ -248,6 +252,8 @@ function openAccount(id){
   document.getElementById("accountTitle").textContent=a.title;
   document.getElementById("accountNumber").textContent=a.number;
   document.getElementById("accountBalance").textContent=a.balance;
+  document.querySelector(".balance-label").innerHTML="Available balance";
+  document.querySelector(".overdraft").style.display="none";
   const holder=document.getElementById("transactions");
   holder.innerHTML="";
   a.transactions.forEach(([kind,name,date,amount,pending])=>{
