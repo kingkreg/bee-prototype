@@ -24,12 +24,29 @@
 <header class="topbar">
         <div><h1>Home</h1><p class="user-name">Craig Gallacher</p></div>
         <div class="top-actions">
-          <button class="icon-btn" aria-label="Notifications">🔔<span class="dot"></span></button>
-          <button class="icon-btn" aria-label="Profile">👤</button>
+          <button class="icon-btn" aria-label="Notifications">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+              <path d="M10 21h4"/>
+            </svg>
+            <span class="dot"></span>
+          </button>
+          <button class="icon-btn" aria-label="Profile">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="7.5" r="3.5"/>
+              <path d="M5.5 20c.4-4.1 2.7-6.2 6.5-6.2s6.1 2.1 6.5 6.2"/>
+            </svg>
+          </button>
         </div>
       </header>
 
-      <div class="searchbar">⌕&nbsp;&nbsp; Search or ask a question</div>
+      <div class="searchbar">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.8" cy="10.8" r="6.3"/>
+          <path d="M15.5 15.5L21 21"/>
+        </svg>
+        <span>Search or ask a question</span>
+      </div>
 
       <div class="section-heading">
         <h2>Your accounts</h2><button class="link-btn">Reorder</button>
@@ -68,17 +85,48 @@
 
       <h2 class="spotlight-title">Your spotlight</h2>
 
-      <nav class="bottom-nav">
-        <button class="active">⌂<span>Home</span></button>
-        <button>▦<span>Products</span></button>
-        <button>➜<span>Payments</span></button>
-        <button>?</button>
+      <nav class="bottom-nav" aria-label="Primary">
+        <button class="nav-item active" aria-label="Home">
+          <svg class="nav-icon home-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3.5 10.4 12 3.8l8.5 6.6V20a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1z"/>
+          </svg>
+          <span>Home</span>
+        </button>
+        <button class="nav-item" aria-label="Products">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.3"/>
+            <rect x="14" y="3.5" width="6.5" height="6.5" rx="1.3"/>
+            <rect x="3.5" y="14" width="6.5" height="6.5" rx="1.3"/>
+            <rect x="14" y="14" width="6.5" height="6.5" rx="1.3"/>
+          </svg>
+          <span>Products</span>
+        </button>
+        <button class="nav-item" aria-label="Payments">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.5"/>
+            <path d="M7.5 12h8"/>
+            <path d="m12.8 8.7 3.3 3.3-3.3 3.3"/>
+          </svg>
+          <span>Payments</span>
+        </button>
+        <button class="nav-item" aria-label="Help">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.5"/>
+            <path d="M9.5 9.3a2.8 2.8 0 0 1 5.3 1.2c0 2-2.5 2.3-2.8 4"/>
+            <path d="M12 17.5h.01"/>
+          </svg>
+          <span>Help</span>
+        </button>
       </nav>
     </section>
 
     <section id="account" class="screen" aria-label="Account details">
 <header class="account-header">
-        <button id="backButton" class="back-btn" aria-label="Back">←</button>
+        <button id="backButton" class="back-btn" aria-label="Back">
+          <svg class="back-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15.5 4.5 8 12l7.5 7.5"/>
+          </svg>
+        </button>
         <div><h2 id="accountTitle">Best Account Ever</h2><p id="accountNumber">20-13-34&nbsp;&nbsp;30553425</p></div>
       </header>
 
@@ -97,7 +145,7 @@
         <div class="promo-art">🧰</div>
       </div>
 
-      <div class="section-heading activity-heading"><h2>Recent activity</h2><button class="link-btn">⌕ Search</button></div>
+      <div class="section-heading activity-heading"><h2>Recent activity</h2><button class="link-btn search-link"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="M15.5 15.5L21 21"/></svg><span>Search</span></button></div>
       <div id="transactions" class="transactions"></div>
     </section>
   </main>
