@@ -61,3 +61,185 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 
 #home{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 #account{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+
+
+/* Refined Barclays-style top and bottom navigation */
+:root{
+  --barclays-blue:#006de5;
+  --icon-grey:#55585b;
+  --top-icon-bg:#f1f7fd;
+}
+
+.topbar{
+  padding:18px 24px 15px;
+  align-items:flex-start;
+}
+.topbar h1{
+  font-size:31px;
+  line-height:1;
+  letter-spacing:-.8px;
+  font-weight:750;
+  margin:0 0 12px;
+}
+.user-name{
+  font-size:17px;
+  line-height:1.15;
+  color:#56595c;
+}
+.top-actions{
+  gap:11px;
+  padding-top:1px;
+}
+.icon-btn{
+  width:42px;
+  height:42px;
+  padding:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:0;
+  border-radius:50%;
+  background:var(--top-icon-bg);
+  color:var(--barclays-blue);
+}
+.ui-icon{
+  width:24px;
+  height:24px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.9;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.dot{
+  width:11px;
+  height:11px;
+  right:0;
+  top:-1px;
+  border:2px solid #fff;
+  background:#e0001b;
+}
+
+.searchbar{
+  height:48px;
+  margin:0 24px 20px;
+  padding:0 14px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  border-radius:10px;
+  background:#f1f1f1;
+  color:#585b5e;
+  font-size:16px;
+  line-height:1;
+}
+.search-icon{
+  width:22px;
+  height:22px;
+  flex:0 0 22px;
+  fill:none;
+  stroke:#55585b;
+  stroke-width:1.9;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.bottom-nav{
+  height:74px;
+  border-top:1px solid #d4d6d8;
+  box-shadow:0 -1px 3px rgba(0,0,0,.02);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.bottom-nav .nav-item{
+  border:0;
+  background:#fff;
+  color:var(--icon-grey);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  padding:7px 0 6px;
+  min-width:0;
+  font-size:inherit;
+  font-weight:500;
+}
+.bottom-nav .nav-item span{
+  margin:0;
+  font-size:13px;
+  line-height:1;
+  font-weight:500;
+}
+.nav-icon{
+  width:25px;
+  height:25px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.9;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.bottom-nav .nav-item.active{
+  color:var(--barclays-blue);
+  font-weight:650;
+}
+.bottom-nav .nav-item.active span{
+  font-weight:650;
+}
+.bottom-nav .nav-item.active .home-icon{
+  fill:currentColor;
+  stroke:currentColor;
+}
+
+.account-header{
+  padding:18px 24px 14px;
+  gap:15px;
+  align-items:flex-start;
+}
+.back-btn{
+  width:30px;
+  height:30px;
+  padding:1px 0 0;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  color:#242424;
+}
+.back-icon{
+  width:27px;
+  height:27px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.account-header h2{
+  font-size:18px;
+  line-height:1.1;
+  font-weight:720;
+}
+.account-header p{
+  font-size:15px;
+  line-height:1.2;
+  margin-top:3px;
+}
+
+.search-link{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  text-decoration:none;
+}
+.search-link svg{
+  width:22px;
+  height:22px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.9;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.search-link span{
+  text-decoration:none;
+}
