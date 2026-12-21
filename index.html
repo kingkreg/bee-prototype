@@ -147,6 +147,25 @@
 
       <div class="section-heading activity-heading"><h2>Recent activity</h2><button class="link-btn search-link"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="M15.5 15.5L21 21"/></svg><span>Search</span></button></div>
       <div id="transactions" class="transactions"></div>
+      <button id="viewAllTransactions" class="view-all-transactions" type="button">
+        <span>View all transactions</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+      </button>
+    </section>
+
+    <section id="allTransactions" class="screen all-transactions-screen" aria-label="All transactions">
+      <header class="account-header transactions-header">
+        <button id="allTransactionsBack" class="back-btn" aria-label="Back">
+          <svg class="back-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15.5 4.5 8 12l7.5 7.5"/>
+          </svg>
+        </button>
+        <div>
+          <h2>Best Account Ever</h2>
+          <p>20-13-34&nbsp;&nbsp;30553425</p>
+        </div>
+      </header>
+      <div id="allTransactionsList" class="all-transactions-list"></div>
     </section>
   </main>
 
