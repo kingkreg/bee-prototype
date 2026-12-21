@@ -569,3 +569,31 @@ svg{
   border-radius:0 !important;
   background:#fff !important;
 }
+
+/* Compact prototype home layout */
+#home .topbar{padding:15px 20px 12px}
+#home .topbar h1{font-size:25px;font-weight:650;letter-spacing:-.45px;margin-bottom:7px}
+#home .user-name{font-size:14px;line-height:1.3}
+#home .top-actions{gap:8px}
+#home .icon-btn{width:44px;height:44px}
+#home .searchbar{margin:0 20px 12px;font-size:14px;border-radius:9px;gap:8px}
+#home .section-heading{padding:14px 20px 9px}
+#home .section-heading h2,#home .spotlight-title{font-size:17px;font-weight:650}
+#home .link-btn{font-size:13px;font-weight:600;min-height:44px}
+#home .accounts-list{padding:0 20px}
+#home .account-card{min-height:82px;padding:10px 12px;border-radius:11px;margin-bottom:8px}
+#home .card-thumb{width:39px;height:57px;flex-shrink:0;margin-right:12px}
+#home .icon-card{height:39px;font-size:20px}
+#home .account-copy{gap:3px}
+#home .account-copy strong{font-size:14px;font-weight:600}
+#home .amount{font-size:20px;font-weight:700;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+#home .account-copy small{font-size:12px;line-height:1.3}
+#home .account-chevron{font-size:26px;color:#555;font-weight:400}
+#home .simple-card{min-height:48px;padding:10px 12px;font-size:14px;font-weight:600;border-radius:11px}
+#home .promo-card{margin:12px 20px 20px;padding:12px 13px;border-radius:11px}
+#home .promo-card h3{font-size:15px;font-weight:650;margin-bottom:5px}
+#home .promo-card p{font-size:13px;line-height:1.4;margin-bottom:6px}
+#home .promo-card a{font-size:13px;font-weight:650}
+#home .promo-art{font-size:44px}
+#home .spotlight-title{padding-left:20px;padding-right:20px}
+#home .bottom-nav .nav-item span{font-size:11px}
