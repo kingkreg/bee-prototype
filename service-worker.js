@@ -1,9 +1,10 @@
-const CACHE = "bee-prototype-v3";
+const CACHE = "bee-prototype-v4";
 const CORE_ASSETS = [
   "./styles.css",
   "./app.js",
   "./manifest.webmanifest",
-  "./assets/app-icon.png"
+  "./assets/app-icon.png",
+  "./assets/splash-logo.jpg"
 ];
 
 self.addEventListener("install", event => {
