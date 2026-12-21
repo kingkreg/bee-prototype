@@ -99,6 +99,72 @@ const currentTransactionHistory=[
   ]}
 ];
 
+
+const oldSavingsHistory=[
+  {date:"Saturday, 5 Dec",total:"+ £179.80",items:[
+    ["initials","HMRC CHILD BENEFIT","+ £179.80","HB"]
+  ]},
+  {date:"Tuesday, 1 Dec",total:"+ £0.17",items:[
+    ["grid","INTEREST PAID GROSS","+ £0.17"]
+  ]},
+  {date:"Saturday, 21 Nov",total:"- £185.00",items:[
+    ["bank","Barclays current account","- £25.00"],
+    ["bank","Barclays current account","- £160.00"]
+  ]},
+  {date:"Saturday, 7 Nov",total:"+ £179.80",items:[
+    ["initials","HMRC CHILD BENEFIT","+ £179.80","HB"]
+  ]},
+  {date:"Saturday, 31 Oct",total:"+ £0.23",items:[
+    ["grid","INTEREST PAID GROSS","+ £0.23"]
+  ]},
+  {date:"Friday, 16 Oct",total:"- £359.60",items:[
+    ["initials","CRAIG GALLACHER","- £359.60","CG"]
+  ]},
+  {date:"Friday, 9 Oct",total:"+ £179.80",items:[
+    ["initials","HMRC CHILD BENEFIT","+ £179.80","HB"]
+  ]},
+  {date:"Thursday, 1 Oct",total:"+ £0.20",items:[
+    ["grid","INTEREST PAID GROSS","+ £0.20"]
+  ]},
+  {date:"Friday, 11 Sep",total:"+ £179.80",items:[
+    ["initials","HMRC CHILD BENEFIT","+ £179.80","HB"]
+  ]},
+  {date:"Saturday, 29 Aug",total:"+ £0.03",items:[
+    ["grid","INTEREST PAID GROSS","+ £0.03"]
+  ]},
+  {date:"Wednesday, 19 Aug",total:"- £180.00",items:[
+    ["initials","CRAIG GALLACHER","- £180.00","CG"]
+  ]},
+  {date:"Friday, 14 Aug",total:"+ £179.80",items:[
+    ["initials","HMRC CHILD BENEFIT","+ £179.80","HB"]
+  ]},
+  {date:"Saturday, 1 Aug",total:"+ £0.03",items:[
+    ["grid","INTEREST PAID GROSS","+ £0.03"]
+  ]},
+  {date:"Monday, 20 Jul",total:"- £179.80",items:[
+    ["bank","Barclays savings","- £89.90"],
+    ["bank","Barclays savings","- £89.90"]
+  ]},
+  {date:"Friday, 17 Jul",total:"+ £179.80",items:[
+    ["initials","HMRC CHILD BENEFIT","+ £179.80","HB"]
+  ]},
+  {date:"Wednesday, 1 Jul",total:"+ £0.17",items:[
+    ["grid","INTEREST PAID GROSS","+ £0.17"]
+  ]},
+  {date:"Saturday, 27 Jun",total:"- £179.80",items:[
+    ["bank","Barclays savings","- £89.90"],
+    ["bank","Barclays savings","- £89.90"]
+  ]},
+  {date:"Friday, 19 Jun",total:"+ £179.80",items:[
+    ["initials","HMRC CHILD BENEFIT","+ £179.80","HB"]
+  ]}
+];
+
+const transactionHistories={
+  current:currentTransactionHistory,
+  old:oldSavingsHistory
+};
+
 const accounts={
   current:{
     title:"Best Account Ever",
@@ -120,9 +186,13 @@ const accounts={
     number:"20-17-19  83932257",
     balance:"£184.25",
     transactions:[
-      ["transfer","Transfer in","Monday, 14 Dec","+ £100.00",""],
-      ["transfer","Interest","Monday, 30 Nov","+ £0.25",""],
-      ["transfer","Transfer in","Sunday, 1 Nov","+ £84.00",""]
+      ["initials","HMRC CHILD BENEFIT","Saturday, 5 Dec","+ £179.80",""],
+      ["grid","INTEREST PAID GROSS","Tuesday, 1 Dec","+ £0.17",""],
+      ["bank","Barclays current account","Saturday, 21 Nov","- £25.00",""],
+      ["bank","Barclays current account","Saturday, 21 Nov","- £160.00",""],
+      ["initials","HMRC CHILD BENEFIT","Saturday, 7 Nov","+ £179.80",""],
+      ["grid","INTEREST PAID GROSS","Saturday, 31 Oct","+ £0.23",""],
+      ["initials","CRAIG GALLACHER","Friday, 16 Oct","- £359.60",""]
     ]
   },
   bonn:{
@@ -188,14 +258,18 @@ function openAccount(id){
       <div class="txn-amount ${amount.trim().startsWith("+")?"credit":""}">${amount}${pending?`<small>${pending}</small>`:""}</div>`;
     holder.appendChild(row);
   });
-  document.getElementById("viewAllTransactions").style.display=id==="current"?"flex":"none";
+  document.getElementById("viewAllTransactions").style.display=transactionHistories[id]?"flex":"none";
   show("account");
 }
 
 function renderAllTransactions(){
   const holder=document.getElementById("allTransactionsList");
   holder.innerHTML="";
-  currentTransactionHistory.forEach(group=>{
+  const account=accounts[activeAccountId];
+  const history=transactionHistories[activeAccountId]||[];
+  document.getElementById("allTransactionsTitle").textContent=account.title;
+  document.getElementById("allTransactionsNumber").textContent=account.number;
+  history.forEach(group=>{
     const section=document.createElement("section");
     section.className="transaction-day";
     const header=document.createElement("div");
