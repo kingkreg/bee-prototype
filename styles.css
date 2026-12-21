@@ -548,3 +548,24 @@ svg{
 .brand-eagle,.brand-word{
   display:none !important;
 }
+
+/* Splash screen matched to supplied reference */
+.splash-screen{
+  background:#fff !important;
+}
+.brand-block{
+  min-height:100vh !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  background:#fff !important;
+  transform:translateY(-3.5vh) !important;
+}
+.splash-logo{
+  width:46vw !important;
+  max-width:205px !important;
+  height:auto !important;
+  object-fit:contain !important;
+  border-radius:0 !important;
+  background:#fff !important;
+}
