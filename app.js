@@ -2,7 +2,8 @@ const screens={
   splash:document.getElementById("splash"),
   home:document.getElementById("home"),
   account:document.getElementById("account"),
-  allTransactions:document.getElementById("allTransactions")
+  allTransactions:document.getElementById("allTransactions"),
+  allAccounts:document.getElementById("allAccounts")
 };
 
 const currentPreviewTransactions=[
@@ -123,6 +124,32 @@ const accounts={
       ["transfer","Interest","Monday, 30 Nov","+ £0.25",""],
       ["transfer","Transfer in","Sunday, 1 Nov","+ £84.00",""]
     ]
+  },
+  bonn:{
+    title:"Bonn Dosh",
+    number:"20-13-34  73410145",
+    balance:"£5,623.00",
+    transactions:[
+      ["transfer","Transfer in","Friday, 18 Dec","+ £500.00",""],
+      ["transfer","Interest","Tuesday, 1 Dec","+ £3.12",""]
+    ]
+  },
+  holl:{
+    title:"Holl Dosh",
+    number:"20-13-34  03178242",
+    balance:"£9,134.00",
+    transactions:[
+      ["transfer","Transfer in","Thursday, 17 Dec","+ £750.00",""],
+      ["transfer","Interest","Tuesday, 1 Dec","+ £5.48",""]
+    ]
+  },
+  barclaycard:{
+    title:"Barclaycard Platinum",
+    number:"VISA 4004",
+    balance:"£0.00",
+    transactions:[
+      ["card","No recent activity","","£0.00",""]
+    ]
   }
 };
 
@@ -192,6 +219,8 @@ function renderAllTransactions(){
 
 document.querySelectorAll("[data-account]").forEach(btn=>btn.addEventListener("click",()=>openAccount(btn.dataset.account)));
 document.getElementById("backButton").addEventListener("click",()=>show("home"));
+document.getElementById("viewAllAccounts").addEventListener("click",()=>show("allAccounts"));
+document.getElementById("allAccountsBack").addEventListener("click",()=>show("home"));
 document.getElementById("viewAllTransactions").addEventListener("click",()=>{
   renderAllTransactions();
   show("allTransactions");
