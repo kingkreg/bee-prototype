@@ -6,10 +6,7 @@ button,a{font:inherit}
 .app-shell{width:min(100vw,430px);min-height:100vh;background:var(--bg);margin-top:0;position:relative;overflow:hidden;box-shadow:0 0 30px rgba(0,0,0,.15)}
 .screen{display:none;min-height:100vh;background:var(--bg)}
 .screen-active{display:block}
-.statusbar{display:flex;justify-content:space-between;align-items:center;padding:15px 23px 8px;font-weight:700;font-size:18px;background:#fff}
-.status-icons{font-size:14px;letter-spacing:1px}
 .splash-screen{background:#fff}
-.splash-screen .statusbar{background:#fff}
 .brand-block{min-height:calc(100vh - 90px);display:flex;flex-direction:column;justify-content:center;align-items:center;transform:translateY(-5vh)}
 .brand-eagle{font-size:120px;line-height:1;color:#00a9e0;filter:saturate(1.15)}
 .brand-word{margin-top:8px;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:42px;color:#00a9e0;letter-spacing:-1px}
