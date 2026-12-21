@@ -1,4 +1,4 @@
-const CACHE = "bee-prototype-v4";
+const CACHE = "bee-prototype-v5";
 const CORE_ASSETS = [
   "./styles.css",
   "./app.js",
