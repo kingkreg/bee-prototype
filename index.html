@@ -71,7 +71,7 @@
           <div class="account-chevron">›</div>
         </button>
 
-        <button class="simple-card">View all accounts <span>›</span></button>
+        <button id="viewAllAccounts" class="simple-card">View all accounts <span>›</span></button>
       </div>
 
       <div class="promo-card">
@@ -115,6 +115,79 @@
             <path d="M9.5 9.3a2.8 2.8 0 0 1 5.3 1.2c0 2-2.5 2.3-2.8 4"/>
             <path d="M12 17.5h.01"/>
           </svg>
+          <span>Help</span>
+        </button>
+      </nav>
+    </section>
+
+    <section id="allAccounts" class="screen all-accounts-screen" aria-label="All accounts">
+      <header class="all-accounts-header">
+        <button id="allAccountsBack" class="back-btn" aria-label="Back">
+          <svg class="back-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15.5 4.5 8 12l7.5 7.5"/>
+          </svg>
+        </button>
+        <h2>All accounts</h2>
+      </header>
+
+      <div class="all-accounts-heading">
+        <strong>6 accounts</strong>
+        <button class="link-btn">Reorder</button>
+      </div>
+
+      <div class="all-accounts-list">
+        <button class="account-card primary" data-account="current">
+          <div class="card-thumb blue-card"><span>🦅</span><small>VISA</small></div>
+          <div class="account-copy"><strong>Best Account Ever</strong><span class="amount">-£767.95</span><small>20-13-34&nbsp;&nbsp;30553425</small></div>
+          <div class="account-card-actions"><span class="account-chevron">›</span><span class="dots">•••</span></div>
+        </button>
+
+        <button class="account-card" data-account="shavings">
+          <div class="card-thumb icon-card">🦅</div>
+          <div class="account-copy"><strong>Shavings</strong><span class="amount">£0.04</span><small>20-13-34&nbsp;&nbsp;83089657</small></div>
+          <div class="account-card-actions"><span class="account-chevron">›</span><span class="dots">•••</span></div>
+        </button>
+
+        <button class="account-card" data-account="old">
+          <div class="card-thumb icon-card">🦅</div>
+          <div class="account-copy"><strong>Hol Bols Old Savings</strong><span class="amount">£184.25</span><small>20-17-19&nbsp;&nbsp;83932257</small></div>
+          <div class="account-card-actions"><span class="account-chevron">›</span><span class="dots">•••</span></div>
+        </button>
+
+        <button class="account-card" data-account="bonn">
+          <div class="card-thumb icon-card">🦅</div>
+          <div class="account-copy"><strong>Bonn Dosh</strong><span class="amount">£5,623.00</span><small>20-13-34&nbsp;&nbsp;73410145</small></div>
+          <div class="account-card-actions"><span class="account-chevron">›</span><span class="dots">•••</span></div>
+        </button>
+
+        <button class="account-card" data-account="holl">
+          <div class="card-thumb icon-card">🦅</div>
+          <div class="account-copy"><strong>Holl Dosh</strong><span class="amount">£9,134.00</span><small>20-13-34&nbsp;&nbsp;03178242</small></div>
+          <div class="account-card-actions"><span class="account-chevron">›</span><span class="dots">•••</span></div>
+        </button>
+
+        <button class="account-card" data-account="barclaycard">
+          <div class="card-thumb platinum-card"><span>◉</span><small>VISA</small></div>
+          <div class="account-copy"><strong>Barclaycard Platinum</strong><span class="amount">£0.00</span><small>VISA 4004</small></div>
+          <div class="account-card-actions"><span class="account-chevron">›</span><span class="dots">•••</span></div>
+        </button>
+      </div>
+
+      <nav class="bottom-nav" aria-label="Primary">
+        <button class="nav-item active" aria-label="Home">
+          <svg class="nav-icon home-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.4 12 3.8l8.5 6.6V20a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1z"/></svg>
+          <span>Home</span>
+        </button>
+        <button class="nav-item" aria-label="Products">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.3"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.3"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.3"/><rect x="14" y="14" width="6.5" height="6.5" rx="1.3"/></svg>
+          <span>Products</span>
+        </button>
+        <button class="nav-item" aria-label="Payments">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M7.5 12h8"/><path d="m12.8 8.7 3.3 3.3-3.3 3.3"/></svg>
+          <span>Payments</span>
+        </button>
+        <button class="nav-item" aria-label="Help">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.5 9.3a2.8 2.8 0 0 1 5.3 1.2c0 2-2.5 2.3-2.8 4"/><path d="M12 17.5h.01"/></svg>
           <span>Help</span>
         </button>
       </nav>
