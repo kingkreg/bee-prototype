@@ -7,6 +7,8 @@ const screens={
 };
 
 const currentPreviewTransactions=[
+  ["bp","SF Connect","Tuesday, 22 Dec","- £2.00","Pending"],
+  ["apple","Apple","Tuesday, 22 Dec","- £19.99",""],
   ["card","Unibet","Today","+ £1,075.00",""],
   ["grid","FLINT HOUSE POLICE","Today","- £10.00",""],
   ["card","Unibet","Yesterday","- £1,000.00","Pending"],
@@ -18,6 +20,7 @@ const currentPreviewTransactions=[
 ];
 
 const currentTransactionHistory=[
+  {date:"Tuesday, 22 Dec",total:"- £21.99",items:[["bp","SF Connect","- £2.00","Pending"],["apple","Apple","- £19.99"]]},
   {date:"Monday, 21 Dec",total:"+ £1,065.00",items:[["card","Unibet","+ £1,075.00"],["grid","FLINT HOUSE POLICE","- £10.00"]]},
   {date:"Sunday, 20 Dec",total:"- £1,000.00",items:[["card","Unibet","- £1,000.00"]]},
   {date:"Saturday, 19 Dec",total:"- £17.35",items:[["shop","SUMUP *LITTLE ACORN F","- £5.00"],["bus","UBR* PENDING.UBER.COM","- £8.35"],["asda","Asda","- £4.00"]]},
@@ -172,13 +175,13 @@ const transactionHistories={
 const accounts={
   current:{
     title:"Best Account Ever",
-    number:"20-13-34  30553425",
-    balance:"£307.05",
+    number:"00-00-00  00000001",
+    balance:"£285.06",
     transactions:currentPreviewTransactions
   },
   shavings:{
     title:"Shavings",
-    number:"20-13-34  83089657",
+    number:"00-00-00  00000002",
     balance:"£0.04",
     transactions:[
       ["transfer","Interest","Friday, 18 Dec","+ £0.01",""],
@@ -187,7 +190,7 @@ const accounts={
   },
   old:{
     title:"Hol Bols Old Savings",
-    number:"20-17-19  83932257",
+    number:"00-00-00  00000003",
     balance:"£184.25",
     transactions:[
       ["initials","HMRC CHILD BENEFIT","Saturday, 5 Dec","+ £179.80",""],
@@ -201,7 +204,7 @@ const accounts={
   },
   bonn:{
     title:"Bonn Dosh",
-    number:"20-13-34  73410145",
+    number:"00-00-00  00000004",
     balance:"£5,623.00",
     transactions:[
       ["transfer","Transfer in","Friday, 18 Dec","+ £500.00",""],
@@ -210,7 +213,7 @@ const accounts={
   },
   holl:{
     title:"Holl Dosh",
-    number:"20-13-34  03178242",
+    number:"00-00-00  00000005",
     balance:"£9,134.00",
     transactions:[
       ["transfer","Transfer in","Thursday, 17 Dec","+ £750.00",""],
@@ -219,7 +222,7 @@ const accounts={
   },
   barclaycard:{
     title:"Barclaycard Platinum",
-    number:"VISA 4004",
+    number:"VISA 0000",
     balance:"£0.00",
     transactions:[
       ["card","No recent activity","","£0.00",""]
@@ -307,7 +310,7 @@ function renderAllTransactions(){
         ? `<span class="merchant-mark merchant-initials">${customLabel}</span>`
         : iconMarkup(kind,name)}</div>
         <div class="history-name">${name}</div>
-        <div class="history-amount ${amount.trim().startsWith("+")?"credit":""}">${amount}</div>`;
+        <div class="history-amount ${amount.trim().startsWith("+")?"credit":""}">${amount}${customLabel==="Pending"?`<small>Pending</small>`:""}</div>`;
       section.appendChild(row);
     });
     holder.appendChild(section);
