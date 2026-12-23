@@ -597,3 +597,13 @@ svg{
 #home .promo-art{font-size:44px}
 #home .spotlight-title{padding-left:20px;padding-right:20px}
 #home .bottom-nav .nav-item span{font-size:11px}
+
+/* Standalone iOS: opaque safe-area background and clear header spacing. */
+@media (display-mode:standalone){
+ html,body{background:#fff;}
+ .app-shell{margin-top:0;padding-top:env(safe-area-inset-top,0px);background:#fff;box-shadow:none;}
+ .topbar,.account-header,.all-accounts-header,.transactions-header{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;}
+ #home .topbar{padding-top:23px;}
+ .account-header{padding-top:26px;}
+ .transactions-header{top:env(safe-area-inset-top,0px);}
+}
