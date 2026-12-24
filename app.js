@@ -7,11 +7,15 @@ const screens={
 };
 
 const currentPreviewTransactions=[
+  ["initials","CAMBRIDGESHIRE PCC","Wednesday, 23 Dec","+ £2,287.29",""],
+  ["card","GDK CAMBRIDGE","Wednesday, 23 Dec","- £2.19","Pending"],
+  ["card","APPLE.COM/BILL","Wednesday, 23 Dec","- £8.99","Pending"],
+  ["shop","M&S","Wednesday, 23 Dec","- £50.99","Pending"],
   ["bp","SF Connect","Tuesday, 22 Dec","- £2.00","Pending"],
   ["apple","Apple","Tuesday, 22 Dec","- £19.99",""],
-  ["card","Unibet","Today","+ £1,075.00",""],
-  ["grid","FLINT HOUSE POLICE","Today","- £10.00",""],
-  ["card","Unibet","Yesterday","- £1,000.00","Pending"],
+  ["card","Unibet","Monday, 21 Dec","+ £1,075.00",""],
+  ["grid","FLINT HOUSE POLICE","Monday, 21 Dec","- £10.00",""],
+  ["card","Unibet","Sunday, 20 Dec","- £1,000.00","Pending"],
   ["shop","SUMUP *LITTLE ACORN F","Saturday, 19 Dec","- £5.00",""],
   ["bus","UBR* PENDING.UBER.COM","Saturday, 19 Dec","- £8.35",""],
   ["asda","Asda","Saturday, 19 Dec","- £4.00",""],
@@ -20,6 +24,7 @@ const currentPreviewTransactions=[
 ];
 
 const currentTransactionHistory=[
+  {"date":"Wednesday, 23 Dec","total":"+ £2,225.12","items":[["initials","CAMBRIDGESHIRE PCC","+ £2,287.29","CP"],["card","GDK CAMBRIDGE","- £2.19","Pending"],["card","APPLE.COM/BILL","- £8.99","Pending"],["shop","M&S","- £50.99","Pending"]]},
   {date:"Tuesday, 22 Dec",total:"- £21.99",items:[["bp","SF Connect","- £2.00","Pending"],["apple","Apple","- £19.99"]]},
   {date:"Monday, 21 Dec",total:"+ £1,065.00",items:[["card","Unibet","+ £1,075.00"],["grid","FLINT HOUSE POLICE","- £10.00"]]},
   {date:"Sunday, 20 Dec",total:"- £1,000.00",items:[["card","Unibet","- £1,000.00"]]},
@@ -176,7 +181,7 @@ const accounts={
   current:{
     title:"Best Account Ever",
     number:"00-00-00  00000001",
-    balance:"£285.06",
+    balance:"£2,510.18",
     transactions:currentPreviewTransactions
   },
   shavings:{
