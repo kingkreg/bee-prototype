@@ -7,6 +7,7 @@ const screens={
 };
 
 const currentPreviewTransactions=[
+  ["sains","Sainsbury's","Thursday, 24 Dec","- £2.25","Pending"],
   ["initials","CAMBRIDGESHIRE PCC","Wednesday, 23 Dec","+ £2,287.29",""],
   ["card","GDK CAMBRIDGE","Wednesday, 23 Dec","- £2.19","Pending"],
   ["card","APPLE.COM/BILL","Wednesday, 23 Dec","- £8.99","Pending"],
@@ -24,6 +25,7 @@ const currentPreviewTransactions=[
 ];
 
 const currentTransactionHistory=[
+  {date:"Thursday, 24 Dec",total:"- £2.25",items:[["sains","Sainsbury's","- £2.25","Pending"]]},
   {"date":"Wednesday, 23 Dec","total":"+ £2,225.12","items":[["initials","CAMBRIDGESHIRE PCC","+ £2,287.29","CP"],["card","GDK CAMBRIDGE","- £2.19","Pending"],["card","APPLE.COM/BILL","- £8.99","Pending"],["shop","M&S","- £50.99","Pending"]]},
   {date:"Tuesday, 22 Dec",total:"- £21.99",items:[["bp","SF Connect","- £2.00","Pending"],["apple","Apple","- £19.99"]]},
   {date:"Monday, 21 Dec",total:"+ £1,065.00",items:[["card","Unibet","+ £1,075.00"],["grid","FLINT HOUSE POLICE","- £10.00"]]},
@@ -181,7 +183,7 @@ const accounts={
   current:{
     title:"Best Account Ever",
     number:"40-xx-xx  00058321",
-    balance:"£2,510.18",
+    balance:"£2,507.93",
     transactions:currentPreviewTransactions
   },
   shavings:{
